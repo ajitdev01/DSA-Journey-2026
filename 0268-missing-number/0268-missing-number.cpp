@@ -14,9 +14,9 @@
 class Solution {
 public:
     int missingNumber(vector<int>& nums) {
-       long long n = nums.size();
-       long long expted = n * (n+1) / 2;
-       long long actual = 0;
+       int n = nums.size();
+       int expted = n * (n+1) / 2;
+       int actual = 0;
 
        for(int num : nums){
           actual += num;
