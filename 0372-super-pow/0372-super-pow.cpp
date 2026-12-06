@@ -1,34 +1,31 @@
 
 class Solution {
 public:
-    int mod = 1337;
+    static constexpr int MOD = 1337;
 
-    int myPow(int a, int k) {
-        int ans = 1;
-        
-        a %= mod;
+    int modPow(int a, int b) {
+        int result = 1;
+        a %= MOD;
 
-        while (k > 0) {
-            if (k % 2 == 1) {
-                ans = (ans * a) % mod;
-            }
+        while (b > 0) {
+            if (b & 1)
+                result = (result * a) % MOD;
 
-            a = (a * a) % mod;
-            k /= 2;
+            a = (a * a) % MOD;
+            b >>= 1;
         }
 
-        return ans;
+        return result;
     }
 
     int superPow(int a, vector<int>& b) {
-        if (b.empty()) return 1;
+        int result = 1;
+        a %= MOD;
 
-        int last = b.back();
-        b.pop_back();
+        for (int digit : b) {
+            result = (modPow(result, 10) * modPow(a, digit)) % MOD;
+        }
 
-        int part1 = myPow(superPow(a, b), 10);
-        int part2 = myPow(a, last);
-
-        return (part1 * part2) % mod;
+        return result;
     }
 };
