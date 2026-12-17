@@ -8,7 +8,7 @@ public:
 
         vector<int> left(n, 2), right(n, 2);
 
-        // Longest arithmetic subarray ending at i
+        
         for (int i = 2; i < n; i++) {
             if (nums[i] - nums[i - 1] ==
                 nums[i - 1] - nums[i - 2]) {
@@ -16,7 +16,7 @@ public:
             }
         }
 
-        // Longest arithmetic subarray starting at i
+      
         for (int i = n - 3; i >= 0; i--) {
             if (nums[i + 1] - nums[i] ==
                 nums[i + 2] - nums[i + 1]) {
@@ -27,11 +27,11 @@ public:
         int ans = 2;
 
         for (int i = 0; i < n; i++) {
-            // Replace nums[i] to extend left or right
+           
             ans = max(ans, left[i] + 1);
             ans = max(ans, right[i] + 1);
 
-            // Replace nums[i] and connect both sides
+           
             if (i > 0 && i < n - 1) {
                 int sum = nums[i - 1] + nums[i + 1];
 
