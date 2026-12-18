@@ -16,7 +16,7 @@ public:
 
 
 
-        // /// 2nd O(log n)
+        // /// 2nd O(n log n)
         // sort(nums.begin(),nums.end());
         // for(int i=1; i<nums.size(); i++){
         //     if(nums[i]==nums[i-1]){
