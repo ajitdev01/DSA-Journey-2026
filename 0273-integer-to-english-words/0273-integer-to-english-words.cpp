@@ -1,62 +1,70 @@
 
 class Solution {
 public:
-    vector<string> below20 = {
-        "", "One", "Two", "Three", "Four", "Five",
-        "Six", "Seven", "Eight", "Nine", "Ten",
-        "Eleven", "Twelve", "Thirteen", "Fourteen",
-        "Fifteen", "Sixteen", "Seventeen", "Eighteen",
-        "Nineteen"
+    const vector<string> ones = {
+        "", "One", "Two", "Three", "Four",
+        "Five", "Six", "Seven", "Eight", "Nine",
+        "Ten", "Eleven", "Twelve", "Thirteen",
+        "Fourteen", "Fifteen", "Sixteen",
+        "Seventeen", "Eighteen", "Nineteen"
     };
 
-    vector<string> tens = {
+    const vector<string> tens = {
         "", "", "Twenty", "Thirty", "Forty",
         "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"
     };
 
-    string helper(int num) {
-        if (num == 0) return "";
+    const vector<string> scales = {
+        "", "Thousand", "Million", "Billion"
+    };
 
-        if (num < 20) {
-            return below20[num] + " ";
+    string threeDig(int num) {
+        string ans;
+
+        if (num >= 100) {
+            ans += ones[num / 100] + " Hundred";
+            num %= 100;
+
+            if (num) ans += " ";
         }
 
-        if (num < 100) {
-            return tens[num / 10] + " " + helper(num % 10);
+        if (num >= 20) {
+            ans += tens[num / 10];
+            num %= 10;
+
+            if (num) ans += " " + ones[num];
+        }
+        else if (num > 0) {
+            ans += ones[num];
         }
 
-        return below20[num / 100] + " Hundred " +
-               helper(num % 100);
+        return ans;
     }
 
     string numberToWords(int num) {
         if (num == 0) return "Zero";
 
-        vector<pair<int, string>> units = {
-            {1000000000, "Billion"},
-            {1000000, "Million"},
-            {1000, "Thousand"},
-            {1, ""}
-        };
+        string ans;
+        int i = 0;
 
-        string ans = "";
+        while (num > 0) {
+            int chunk = num % 1000;
 
-        for (auto& [value, name] : units) {
-            if (num >= value) {
-                int part = num / value;
+            if (chunk) {
+                string part = threeDig(chunk);
 
-                ans += helper(part);
+                if (i > 0)
+                    part += " " + scales[i];
 
-                if (name != "") {
-                    ans += name + " ";
-                }
-
-                num %= value;
+                if (ans.empty())
+                    ans = part;
+                else
+                    ans = part + " " + ans;
             }
-        }
 
-        // Remove trailing space
-        ans.pop_back();
+            num /= 1000;
+            i++;
+        }
 
         return ans;
     }
