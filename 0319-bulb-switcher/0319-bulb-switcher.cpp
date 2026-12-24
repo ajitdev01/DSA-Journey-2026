@@ -1,6 +1,6 @@
 class Solution {
 public:
     int bulbSwitch(int n) {
-        return sqrt(n);
+        return static_cast<int>(sqrt(n));
     }
 };
